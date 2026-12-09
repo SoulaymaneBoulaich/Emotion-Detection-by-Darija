@@ -1,0 +1,10 @@
+example_id,coverage_scenario,text,status
+demo_01,anger_candidate,علاش كتعاودو نفس الغلط وما كتسمعوش ليا؟,illustrative_unannotated
+demo_02,joy_candidate,اليوم فرحان بزاف حيث خديت الخبر اللي كنت كنتسنى.,illustrative_unannotated
+demo_03,sadness_candidate,توحشت داك الوقت والناس اللي كانو معايا.,illustrative_unannotated
+demo_04,fear_candidate,سمعت شي صوت فالدار وبقيت خايف نخرج نشوف شنو وقع.,illustrative_unannotated
+demo_05,disgust_candidate,هاد الريحة خايبة بزاف، ما قدرتش نبقى تما.,illustrative_unannotated
+demo_06,surprise_candidate,واش بصح؟ ما كنتش متوقع هاد المفاجأة نهائيا!,illustrative_unannotated
+demo_07,ambiguous_context,قال ليا كلشي مزيان، ولكن سكت وبقى كيشوف فالأرض.,illustrative_unannotated
+demo_08,sarcasm_or_irony,وااعر هاد التأخير، غير ساعة وأنا كنستناك!,illustrative_unannotated
+demo_09,multiple_emotions,فرحان حيث رجعتي، ولكن قلبي باقي خايف عليك.,illustrative_unannotated
