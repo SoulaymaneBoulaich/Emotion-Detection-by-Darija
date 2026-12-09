@@ -1,0 +1,9 @@
+﻿Intended_emotion,Example_description,Seeds_activated,Other_activations,Interpretation
+Anger,Explicit frustration,3/3,Anger only,Strong qualitative example; not a benchmark
+Joy,Success and happiness,3/3,Joy only,Strong qualitative example; not a benchmark
+Surprise,Unexpected gathering,3/3,Surprise only,Strong qualitative example; not a benchmark
+Fear,Being followed in the street,3/3,Seed 42 also activated Surprise,Strongest Fear example among those tested
+Sadness,Loss of a loved one,2/3,No other labels activated,Seed 44 narrowly below its threshold
+Disgust,Disgust toward social behavior,2/3,Anger 3/3; Fear also activated in Seed 43,Co-activation and seed variability
+Disgust,Visual revulsion,1/3,Anger and Surprise in Seed 42,Not consistently recognized
+Disgust,Unpleasant food,0/3,Fear in Seeds 42 and 43,Not recognized in this example
