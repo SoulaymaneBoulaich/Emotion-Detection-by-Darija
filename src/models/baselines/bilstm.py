@@ -286,12 +286,15 @@ def integrated_gradients_attribution(
         )[:, label_index]
 
     attributor = IntegratedGradients(selected_probability)
-    scores = attributor.attribute(
-        embeddings,
-        baselines=torch.zeros_like(embeddings),
-        additional_forward_args=(lengths,),
-        n_steps=steps,
-    )
+    # Captum's backward pass through an eval-mode cuDNN RNN is unsupported.
+    # Keep cuDNN disabled only for attribution, not for GPU training.
+    with torch.backends.cudnn.flags(enabled=False):
+        scores = attributor.attribute(
+            embeddings,
+            baselines=torch.zeros_like(embeddings),
+            additional_forward_args=(lengths,),
+            n_steps=steps,
+        )
     token_scores = scores.sum(dim=-1).squeeze(0).detach().cpu().numpy()
     return [
         {"token": token, "attribution": float(token_scores[index])}
