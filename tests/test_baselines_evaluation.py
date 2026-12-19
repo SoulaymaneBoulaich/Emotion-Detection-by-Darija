@@ -83,6 +83,48 @@ def test_bilstm_vocabulary_encodes_unknown_and_empty_text():
     assert ids.dtype == torch.long
 
 
+def test_integrated_gradients_scopes_cudnn_disable_to_attribution(monkeypatch):
+    torch = pytest.importorskip("torch")
+    captum_attr = pytest.importorskip("captum.attr")
+    from src.models.baselines.bilstm import (
+        BiLSTMClassifier,
+        integrated_gradients_attribution,
+    )
+
+    vocabulary = {"<pad>": 0, "<unk>": 1, "hello": 2, "world": 3}
+    model = BiLSTMClassifier(
+        vocabulary_size=len(vocabulary),
+        num_labels=2,
+        embedding_dim=4,
+        hidden_size=4,
+    )
+    original_enabled = torch.backends.cudnn.enabled
+    attribute = captum_attr.IntegratedGradients.attribute
+    observed_enabled_states = []
+
+    def check_attribute_context(self, *args, **kwargs):
+        observed_enabled_states.append(torch.backends.cudnn.enabled)
+        return attribute(self, *args, **kwargs)
+
+    monkeypatch.setattr(
+        captum_attr.IntegratedGradients,
+        "attribute",
+        check_attribute_context,
+    )
+    attributions = integrated_gradients_attribution(
+        model,
+        vocabulary,
+        "hello world",
+        label_index=0,
+        steps=2,
+        device="cpu",
+    )
+
+    assert observed_enabled_states == [False]
+    assert torch.backends.cudnn.enabled == original_enabled
+    assert [item["token"] for item in attributions] == ["hello", "world"]
+
+
 def test_cooccurrence_and_single_emotion_charts_are_written(tmp_path):
     pytest.importorskip("matplotlib")
     from src.evaluation.charts import (
