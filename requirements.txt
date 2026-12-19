@@ -1,2 +1,8 @@
 pyyaml
 transformers
+numpy
+scikit-learn
+torch
+matplotlib
+captum
+pytest
