@@ -1,5 +1,8 @@
 # Work Completed: Darija Emotion Baselines
 
+The five-model final comparative evaluation and its reproducible audit are
+documented in the [team evaluation results](team_evaluation_results.md).
+
 This document summarizes the implementation and experiments completed for the
 multi-label Moroccan Darija emotion-classification task. It records the work
 and observed results; it does not claim instructor review or set the project's
