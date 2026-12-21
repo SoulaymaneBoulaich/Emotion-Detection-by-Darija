@@ -1,0 +1,29 @@
+{
+  "created_at_utc": "2026-12-09T15:43:00.179776+00:00",
+  "dataset": "FatimahEmadEldin/moroccan-arabic-multimodal-emotion-recognition",
+  "split": "test; text transcriptions only",
+  "number_of_samples": 156,
+  "valid_transcription_class_counts": {
+    "Angry": 43,
+    "Happy": 63,
+    "Sad": 21,
+    "Neutral": 29
+  },
+  "excluded_missing_or_empty_transcriptions": 2,
+  "label_mapping": {
+    "Angry": "anger",
+    "Happy": "joy",
+    "Sad": "sadness",
+    "Neutral": null
+  },
+  "unmapped_neutral_handling": "Neutral examples are excluded from anger/joy/sadness ground-truth classification metrics and are analyzed separately. They are not treated as negative examples for every model output.",
+  "threshold_method": "Uses each seed's original frozen BRIGHTER development thresholds; external predictions are checked against the saved thresholds.",
+  "argmax_method": "Diagnostic single-class projection: choose the largest probability among anger, joy, sadness. It is not the model's native multilabel output.",
+  "aligned_metric_sample_count_per_seed": 127,
+  "neutral_sample_count_per_seed": 29,
+  "seeds_are_repeated_runs": true,
+  "seed_aggregation": "mean and population standard deviation (ddof=0) across seeds",
+  "dataset_split_limitation": "The notebook audit reports speaker-disjoint splits but session overlap across splits, including 4 shared train-test sessions and 3 shared validation-test sessions. It also reports one shared train-test transcription.",
+  "predictions_directory": "/content/drive/MyDrive/darija-emotion/outputs/darija_bert/external_evaluation_v2",
+  "original_experiment_directory": "/content/drive/MyDrive/darija-emotion/outputs/darija_bert/final_experiment_v1"
+}

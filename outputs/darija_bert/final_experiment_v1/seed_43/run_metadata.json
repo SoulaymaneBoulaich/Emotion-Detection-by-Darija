@@ -1,0 +1,57 @@
+{
+  "status": "completed",
+  "seed": 43,
+  "model_name": "SI2M-Lab/DarijaBERT",
+  "data_dir": "data/raw/ary",
+  "train_sources": [
+    "brighter"
+  ],
+  "development_split": "dev",
+  "test_split": "test",
+  "label_order": [
+    "anger",
+    "disgust",
+    "fear",
+    "joy",
+    "sadness",
+    "surprise"
+  ],
+  "target_labels": [
+    "anger",
+    "fear",
+    "joy",
+    "sadness"
+  ],
+  "hyperparameters": {
+    "lr": 3e-05,
+    "batch_size": 16,
+    "epochs": 5,
+    "max_length": 64,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "dropout": 0.1,
+    "use_pos_weight": false,
+    "use_amp": true
+  },
+  "package_versions": {
+    "numpy": "2.4.6",
+    "PyYAML": "6.0.4",
+    "scikit-learn": "1.6.1",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.0"
+  },
+  "best_checkpoint": "best_model.pt",
+  "best_checkpoint_epoch": 5,
+  "thresholds_file": "thresholds.json",
+  "thresholds": {
+    "anger": 0.5000000000000001,
+    "disgust": 0.07,
+    "fear": 0.060000000000000005,
+    "joy": 0.19,
+    "sadness": 0.26000000000000006,
+    "surprise": 0.16000000000000003
+  },
+  "development_samples": 267,
+  "test_samples": 812,
+  "runtime_seconds": 96.19245949800006
+}

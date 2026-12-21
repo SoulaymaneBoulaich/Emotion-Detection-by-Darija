@@ -1,0 +1,33 @@
+{
+    "experiment": "DarijaBERT BRIGHTER hyperparameter search",
+    "step": "Step 5",
+    "preserved_at_utc": "2026-12-02T14:54:45.225189+00:00",
+    "search_seed": 42,
+    "n_trials": 12,
+    "files": {
+        "search_results.csv": {
+            "sha256": "06e0766928361da1ed13e7e064ddbe215295326693a056aad6233dd37163c63b",
+            "size_bytes": 1730,
+            "verified": true
+        },
+        "best_hparams.yaml": {
+            "sha256": "63858e1de3bac7cf0a4d68e6592c84e4c26242b6f817adac6c5f28c2fb6b3b3e",
+            "size_bytes": 179,
+            "verified": true
+        }
+    },
+    "search_summary": {
+        "recorded_trials": 12,
+        "completed_trials": 12,
+        "failed_trials": 0,
+        "unique_configurations": 12,
+        "best_config": {
+            "lr": 3e-05,
+            "batch_size": 16,
+            "epochs": 5,
+            "max_length": 64,
+            "dev_macro_f1": 0.5285816404812087,
+            "config_hash": "20d7a07455922eb038317726bf91ed28c66e0a2d16f5803e6ea81e33c1b32e5a"
+        }
+    }
+}

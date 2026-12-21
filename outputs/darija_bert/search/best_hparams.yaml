@@ -1,0 +1,7 @@
+lr: 3.0e-05
+batch_size: 16
+epochs: 5
+max_length: 64
+dev_macro_f1: 0.5285816404812087
+config_hash: 20d7a07455922eb038317726bf91ed28c66e0a2d16f5803e6ea81e33c1b32e5a
+search_seed: 42

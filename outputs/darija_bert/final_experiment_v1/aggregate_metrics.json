@@ -1,0 +1,151 @@
+{
+  "status": "complete",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "aggregation": "mean and population standard deviation (ddof=0)",
+  "metrics": {
+    "primary_target_macro_f1": {
+      "mean": 0.5638306063543533,
+      "std": 0.011201442215419537
+    },
+    "six_label_macro_f1": {
+      "mean": 0.5091078837558002,
+      "std": 0.012969972142818503
+    },
+    "six_label_micro_f1": {
+      "mean": 0.5384410226473132,
+      "std": 0.015354101923190719
+    },
+    "hamming_loss": {
+      "mean": 0.14402025177887248,
+      "std": 0.007382190755059613
+    },
+    "exact_match_ratio": {
+      "mean": 0.41912972085385874,
+      "std": 0.023717334689087485
+    },
+    "per_label.anger.precision": {
+      "mean": 0.5953085301596429,
+      "std": 0.01504927489172045
+    },
+    "per_label.anger.recall": {
+      "mean": 0.5734024179620034,
+      "std": 0.03930848593002088
+    },
+    "per_label.anger.f1": {
+      "mean": 0.5834010351028246,
+      "std": 0.02180486195421916
+    },
+    "per_label.anger.support": {
+      "mean": 193.0,
+      "std": 0.0
+    },
+    "per_label.anger.prevalence": {
+      "mean": 0.2376847267150879,
+      "std": 0.0
+    },
+    "per_label.disgust.precision": {
+      "mean": 0.2554597592487553,
+      "std": 0.019624890154381056
+    },
+    "per_label.disgust.recall": {
+      "mean": 0.5299145299145299,
+      "std": 0.043581363364040906
+    },
+    "per_label.disgust.f1": {
+      "mean": 0.34449954086317724,
+      "std": 0.025800240964897483
+    },
+    "per_label.disgust.support": {
+      "mean": 39.0,
+      "std": 0.0
+    },
+    "per_label.disgust.prevalence": {
+      "mean": 0.04802955687046051,
+      "std": 0.0
+    },
+    "per_label.fear.precision": {
+      "mean": 0.31643467643467643,
+      "std": 0.03312059383226053
+    },
+    "per_label.fear.recall": {
+      "mean": 0.6243386243386243,
+      "std": 0.07137956382662454
+    },
+    "per_label.fear.f1": {
+      "mean": 0.41537346685476845,
+      "std": 0.010192355509030832
+    },
+    "per_label.fear.support": {
+      "mean": 63.0,
+      "std": 0.0
+    },
+    "per_label.fear.prevalence": {
+      "mean": 0.07758620381355286,
+      "std": 0.0
+    },
+    "per_label.joy.precision": {
+      "mean": 0.6671513049664309,
+      "std": 0.01922027760495788
+    },
+    "per_label.joy.recall": {
+      "mean": 0.6864035087719298,
+      "std": 0.022364120673652534
+    },
+    "per_label.joy.f1": {
+      "mean": 0.676004584628961,
+      "std": 0.0007206094250099981
+    },
+    "per_label.joy.support": {
+      "mean": 152.0,
+      "std": 0.0
+    },
+    "per_label.joy.prevalence": {
+      "mean": 0.18719211220741272,
+      "std": 0.0
+    },
+    "per_label.sadness.precision": {
+      "mean": 0.6409187059836855,
+      "std": 0.0658428414684168
+    },
+    "per_label.sadness.recall": {
+      "mean": 0.5416666666666666,
+      "std": 0.06062732670220217
+    },
+    "per_label.sadness.f1": {
+      "mean": 0.5805433388308594,
+      "std": 0.01602649217376721
+    },
+    "per_label.sadness.support": {
+      "mean": 128.0,
+      "std": 0.0
+    },
+    "per_label.sadness.prevalence": {
+      "mean": 0.15763546526432037,
+      "std": 0.0
+    },
+    "per_label.surprise.precision": {
+      "mean": 0.419311992191975,
+      "std": 0.018361921051631393
+    },
+    "per_label.surprise.recall": {
+      "mean": 0.5038759689922481,
+      "std": 0.08515378322110635
+    },
+    "per_label.surprise.f1": {
+      "mean": 0.45482533625421057,
+      "std": 0.03777300619200366
+    },
+    "per_label.surprise.support": {
+      "mean": 129.0,
+      "std": 0.0
+    },
+    "per_label.surprise.prevalence": {
+      "mean": 0.1588670015335083,
+      "std": 0.0
+    }
+  }
+}
