@@ -249,6 +249,7 @@ def _run_single_trial(
             hparams=config,
             seed=train_seed,
             save=False,
+            **({"evaluate_test": False} if _cfg_get(cfg, "defer_test", False) else {}),
         )
 
         dev_probs = result["dev_probs"]

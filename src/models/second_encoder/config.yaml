@@ -1,0 +1,4 @@
+model_name: FacebookAI/xlm-roberta-base
+data_dir: data/processed/ary_raw
+output_root: outputs/second_encoder
+variant: raw
