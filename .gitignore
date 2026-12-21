@@ -1,0 +1,23 @@
+# Python cache and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+credentials.json
+token.json
+service-account*.json
+*.pem
+*.key
+*_credentials.json
+credentials/
+secrets/
+
+/ilham_colab.zip
+/outputs/second_encoder/
+/data/processed/ary_raw/
+/data/processed/ary_normalized/

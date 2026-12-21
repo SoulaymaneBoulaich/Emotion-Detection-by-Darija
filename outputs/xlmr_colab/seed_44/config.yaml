@@ -1,0 +1,27 @@
+{
+  "model_name": "FacebookAI/xlm-roberta-base",
+  "labels": "tensor([[1., 0., 0., 0., 0., 0.],\n        [1., 0., 0., 0., 0., 1.],\n        [1., 0., 0., 0., 0., 0.],\n        [1., 0., 0., 0., 0., 0.],\n        [1., 0., 0., 0., 0., 0.],\n        [0., 0., 0., 0., 1., 0.],\n        [0., 0., 0., 1., 0., 0.],\n        [1., 0., 0., 0., 0., 0.]], device='cuda:0')",
+  "target_labels": [
+    "anger",
+    "fear",
+    "joy",
+    "sadness"
+  ],
+  "data_dir": "data/processed/ary_raw",
+  "text_column": "text",
+  "train_sources": [
+    "brighter"
+  ],
+  "hparams": {
+    "lr": 5e-05,
+    "batch_size": 16,
+    "epochs": 8,
+    "max_length": 128,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "dropout": 0.1,
+    "use_pos_weight": false,
+    "use_amp": true
+  },
+  "seed": 44
+}
