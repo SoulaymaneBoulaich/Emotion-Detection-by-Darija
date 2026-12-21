@@ -1,0 +1,89 @@
+{
+  "train": {
+    "rows": 1608,
+    "positive": {
+      "anger": 380,
+      "disgust": 66,
+      "fear": 119,
+      "joy": 302,
+      "sadness": 246,
+      "surprise": 246
+    },
+    "characters": {
+      "min": 10,
+      "median": 72.5,
+      "mean": 77.14,
+      "max": 444
+    },
+    "words": {
+      "min": 1,
+      "median": 12.0,
+      "mean": 13.05,
+      "max": 66
+    },
+    "scripts": {
+      "arabic": 1313,
+      "latin": 279,
+      "mixed": 16
+    },
+    "changed": 919
+  },
+  "dev": {
+    "rows": 267,
+    "positive": {
+      "anger": 63,
+      "disgust": 11,
+      "fear": 20,
+      "joy": 50,
+      "sadness": 41,
+      "surprise": 39
+    },
+    "characters": {
+      "min": 17,
+      "median": 73,
+      "mean": 76.53,
+      "max": 202
+    },
+    "words": {
+      "min": 3,
+      "median": 12,
+      "mean": 12.9,
+      "max": 39
+    },
+    "scripts": {
+      "mixed": 6,
+      "arabic": 208,
+      "latin": 53
+    },
+    "changed": 148
+  },
+  "test": {
+    "rows": 812,
+    "positive": {
+      "anger": 193,
+      "disgust": 39,
+      "fear": 63,
+      "joy": 152,
+      "sadness": 128,
+      "surprise": 129
+    },
+    "characters": {
+      "min": 13,
+      "median": 72.0,
+      "mean": 76.63,
+      "max": 360
+    },
+    "words": {
+      "min": 1,
+      "median": 12.0,
+      "mean": 13.0,
+      "max": 70
+    },
+    "scripts": {
+      "arabic": 667,
+      "latin": 136,
+      "mixed": 9
+    },
+    "changed": 459
+  }
+}

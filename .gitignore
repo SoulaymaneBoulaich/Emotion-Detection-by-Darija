@@ -16,3 +16,8 @@ service-account*.json
 *_credentials.json
 credentials/
 secrets/
+
+/ilham_colab.zip
+/outputs/second_encoder/
+/data/processed/ary_raw/
+/data/processed/ary_normalized/
