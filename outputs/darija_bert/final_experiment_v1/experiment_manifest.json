@@ -1,0 +1,65 @@
+{
+  "status": "complete",
+  "started_at_utc": "2026-12-05T13:34:40.913347+00:00",
+  "model_name": "SI2M-Lab/DarijaBERT",
+  "data_dir": "data/raw/ary",
+  "train_sources": [
+    "brighter"
+  ],
+  "development_split": "dev",
+  "test_split": "test",
+  "label_order": [
+    "anger",
+    "disgust",
+    "fear",
+    "joy",
+    "sadness",
+    "surprise"
+  ],
+  "target_labels": [
+    "anger",
+    "fear",
+    "joy",
+    "sadness"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "sampling_note": "The seeds are repeated runs on the same BRIGHTER splits, not independent datasets.",
+  "selected_hyperparameters": {
+    "lr": 3e-05,
+    "batch_size": 16,
+    "epochs": 5,
+    "max_length": 64
+  },
+  "package_versions": {
+    "numpy": "2.4.6",
+    "PyYAML": "6.0.4",
+    "scikit-learn": "1.6.1",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.0"
+  },
+  "seed_status": {
+    "42": {
+      "status": "completed",
+      "metrics_file": "seed_42/metrics.json"
+    },
+    "43": {
+      "status": "completed",
+      "metrics_file": "seed_43/metrics.json"
+    },
+    "44": {
+      "status": "completed",
+      "metrics_file": "seed_44/metrics.json"
+    }
+  },
+  "completed_seeds": [
+    42,
+    43,
+    44
+  ],
+  "failures": [],
+  "completed_at_utc": "2026-12-05T13:39:28.507627+00:00"
+}

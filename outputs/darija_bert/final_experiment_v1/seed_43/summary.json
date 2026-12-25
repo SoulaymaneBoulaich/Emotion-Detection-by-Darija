@@ -1,0 +1,7 @@
+{
+  "best_epoch": 5,
+  "best_dev_macro_f1": 0.5328483245149911,
+  "final_dev_macro_f1": 0.5328483245149911,
+  "final_test_macro_f1": null,
+  "seed": 43
+}

@@ -1,0 +1,773 @@
+{
+  "status": "complete",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "threshold_based_per_seed": [
+    {
+      "seed": 42,
+      "n_examples": 127,
+      "macro_f1": 0.3892529181051692,
+      "micro_f1": 0.41025641025641024,
+      "per_label": {
+        "anger": {
+          "precision": 0.6363636363636364,
+          "recall": 0.4883720930232558,
+          "f1": 0.5526315789473685,
+          "support": 43,
+          "one_vs_rest_accuracy": 0.7322834645669292
+        },
+        "joy": {
+          "precision": 0.7,
+          "recall": 0.2222222222222222,
+          "f1": 0.3373493975903614,
+          "support": 63,
+          "one_vs_rest_accuracy": 0.5669291338582677
+        },
+        "sadness": {
+          "precision": 0.3333333333333333,
+          "recall": 0.23809523809523808,
+          "f1": 0.2777777777777778,
+          "support": 21,
+          "one_vs_rest_accuracy": 0.7952755905511811
+        }
+      },
+      "confusion_matrices_one_vs_rest": {
+        "anger": [
+          [
+            72,
+            12
+          ],
+          [
+            22,
+            21
+          ]
+        ],
+        "joy": [
+          [
+            58,
+            6
+          ],
+          [
+            49,
+            14
+          ]
+        ],
+        "sadness": [
+          [
+            96,
+            10
+          ],
+          [
+            16,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 43,
+      "n_examples": 127,
+      "macro_f1": 0.436521844842738,
+      "micro_f1": 0.460093896713615,
+      "per_label": {
+        "anger": {
+          "precision": 0.75,
+          "recall": 0.4883720930232558,
+          "f1": 0.5915492957746479,
+          "support": 43,
+          "one_vs_rest_accuracy": 0.7716535433070866
+        },
+        "joy": {
+          "precision": 0.7333333333333333,
+          "recall": 0.3492063492063492,
+          "f1": 0.4731182795698925,
+          "support": 63,
+          "one_vs_rest_accuracy": 0.6141732283464567
+        },
+        "sadness": {
+          "precision": 0.21428571428571427,
+          "recall": 0.2857142857142857,
+          "f1": 0.24489795918367346,
+          "support": 21,
+          "one_vs_rest_accuracy": 0.7086614173228346
+        }
+      },
+      "confusion_matrices_one_vs_rest": {
+        "anger": [
+          [
+            77,
+            7
+          ],
+          [
+            22,
+            21
+          ]
+        ],
+        "joy": [
+          [
+            56,
+            8
+          ],
+          [
+            41,
+            22
+          ]
+        ],
+        "sadness": [
+          [
+            84,
+            22
+          ],
+          [
+            15,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 44,
+      "n_examples": 127,
+      "macro_f1": 0.39228151680013035,
+      "micro_f1": 0.43137254901960786,
+      "per_label": {
+        "anger": {
+          "precision": 0.6153846153846154,
+          "recall": 0.5581395348837209,
+          "f1": 0.5853658536585366,
+          "support": 43,
+          "one_vs_rest_accuracy": 0.7322834645669292
+        },
+        "joy": {
+          "precision": 0.7619047619047619,
+          "recall": 0.25396825396825395,
+          "f1": 0.38095238095238093,
+          "support": 63,
+          "one_vs_rest_accuracy": 0.5905511811023622
+        },
+        "sadness": {
+          "precision": 0.23529411764705882,
+          "recall": 0.19047619047619047,
+          "f1": 0.21052631578947367,
+          "support": 21,
+          "one_vs_rest_accuracy": 0.7637795275590551
+        }
+      },
+      "confusion_matrices_one_vs_rest": {
+        "anger": [
+          [
+            69,
+            15
+          ],
+          [
+            19,
+            24
+          ]
+        ],
+        "joy": [
+          [
+            59,
+            5
+          ],
+          [
+            47,
+            16
+          ]
+        ],
+        "sadness": [
+          [
+            93,
+            13
+          ],
+          [
+            17,
+            4
+          ]
+        ]
+      }
+    }
+  ],
+  "three_class_argmax_per_seed": [
+    {
+      "seed": 42,
+      "n_examples": 127,
+      "accuracy": 0.5275590551181102,
+      "macro_f1": 0.5061728395061729,
+      "per_label": {
+        "anger": {
+          "precision": 0.48936170212765956,
+          "recall": 0.5348837209302325,
+          "f1": 0.5111111111111111,
+          "support": 43
+        },
+        "joy": {
+          "precision": 0.7021276595744681,
+          "recall": 0.5238095238095238,
+          "f1": 0.6,
+          "support": 63
+        },
+        "sadness": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5238095238095238,
+          "f1": 0.4074074074074074,
+          "support": 21
+        }
+      },
+      "confusion_matrix": [
+        [
+          23,
+          8,
+          12
+        ],
+        [
+          20,
+          33,
+          10
+        ],
+        [
+          4,
+          6,
+          11
+        ]
+      ]
+    },
+    {
+      "seed": 43,
+      "n_examples": 127,
+      "accuracy": 0.49606299212598426,
+      "macro_f1": 0.4763673890608875,
+      "per_label": {
+        "anger": {
+          "precision": 0.5192307692307693,
+          "recall": 0.627906976744186,
+          "f1": 0.5684210526315789,
+          "support": 43
+        },
+        "joy": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4126984126984127,
+          "f1": 0.5098039215686274,
+          "support": 63
+        },
+        "sadness": {
+          "precision": 0.2777777777777778,
+          "recall": 0.47619047619047616,
+          "f1": 0.3508771929824561,
+          "support": 21
+        }
+      },
+      "confusion_matrix": [
+        [
+          27,
+          7,
+          9
+        ],
+        [
+          20,
+          26,
+          17
+        ],
+        [
+          5,
+          6,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 44,
+      "n_examples": 127,
+      "accuracy": 0.47244094488188976,
+      "macro_f1": 0.440809055680738,
+      "per_label": {
+        "anger": {
+          "precision": 0.46296296296296297,
+          "recall": 0.5813953488372093,
+          "f1": 0.5154639175257731,
+          "support": 43
+        },
+        "joy": {
+          "precision": 0.5957446808510638,
+          "recall": 0.4444444444444444,
+          "f1": 0.509090909090909,
+          "support": 63
+        },
+        "sadness": {
+          "precision": 0.2692307692307692,
+          "recall": 0.3333333333333333,
+          "f1": 0.2978723404255319,
+          "support": 21
+        }
+      },
+      "confusion_matrix": [
+        [
+          25,
+          10,
+          8
+        ],
+        [
+          24,
+          28,
+          11
+        ],
+        [
+          5,
+          9,
+          7
+        ]
+      ]
+    }
+  ],
+  "neutral_per_seed": [
+    {
+      "seed": 42,
+      "n_neutral": 29,
+      "no_emotions_count": 8,
+      "no_emotions_percentage": 27.586206896551722,
+      "at_least_one_aligned_count": 15,
+      "at_least_one_aligned_percentage": 51.724137931034484,
+      "per_label": {
+        "anger": {
+          "mean_probability": 0.07340535521507263,
+          "median_probability": 0.0018177032470703125,
+          "std_probability": 0.20964369177818298,
+          "minimum_probability": 6.711483001708984e-05,
+          "q25_probability": 0.000865936279296875,
+          "q75_probability": 0.01267242431640625,
+          "maximum_probability": 0.88720703125,
+          "activation_count": 3,
+          "activation_rate": 0.10344827586206896
+        },
+        "disgust": {
+          "mean_probability": 0.012935630045831203,
+          "median_probability": 0.004756927490234375,
+          "std_probability": 0.022105608135461807,
+          "minimum_probability": 0.00044083595275878906,
+          "q25_probability": 0.0022430419921875,
+          "q75_probability": 0.0135345458984375,
+          "maximum_probability": 0.1077880859375,
+          "activation_count": 2,
+          "activation_rate": 0.06896551724137931
+        },
+        "fear": {
+          "mean_probability": 0.03538352996110916,
+          "median_probability": 0.004230499267578125,
+          "std_probability": 0.07029154151678085,
+          "minimum_probability": 0.00025725364685058594,
+          "q25_probability": 0.0021648406982421875,
+          "q75_probability": 0.01751708984375,
+          "maximum_probability": 0.325927734375,
+          "activation_count": 5,
+          "activation_rate": 0.1724137931034483
+        },
+        "joy": {
+          "mean_probability": 0.2827315926551819,
+          "median_probability": 0.07574462890625,
+          "std_probability": 0.3473268747329712,
+          "minimum_probability": 3.820657730102539e-05,
+          "q25_probability": 0.0139007568359375,
+          "q75_probability": 0.56884765625,
+          "maximum_probability": 0.9677734375,
+          "activation_count": 9,
+          "activation_rate": 0.3103448275862069
+        },
+        "sadness": {
+          "mean_probability": 0.2041100114583969,
+          "median_probability": 0.029876708984375,
+          "std_probability": 0.2896808683872223,
+          "minimum_probability": 0.0012998580932617188,
+          "q25_probability": 0.009124755859375,
+          "q75_probability": 0.397705078125,
+          "maximum_probability": 0.9755859375,
+          "activation_count": 4,
+          "activation_rate": 0.13793103448275862
+        },
+        "surprise": {
+          "mean_probability": 0.11698438227176666,
+          "median_probability": 0.017242431640625,
+          "std_probability": 0.21634502708911896,
+          "minimum_probability": 0.0006799697875976562,
+          "q25_probability": 0.0028228759765625,
+          "q75_probability": 0.08135986328125,
+          "maximum_probability": 0.958984375,
+          "activation_count": 4,
+          "activation_rate": 0.13793103448275862
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "n_neutral": 29,
+      "no_emotions_count": 5,
+      "no_emotions_percentage": 17.24137931034483,
+      "at_least_one_aligned_count": 20,
+      "at_least_one_aligned_percentage": 68.96551724137932,
+      "per_label": {
+        "anger": {
+          "mean_probability": 0.06738794595003128,
+          "median_probability": 0.0032100677490234375,
+          "std_probability": 0.1830447018146515,
+          "minimum_probability": 0.00015234947204589844,
+          "q25_probability": 0.0008134841918945312,
+          "q75_probability": 0.01519012451171875,
+          "maximum_probability": 0.87109375,
+          "activation_count": 1,
+          "activation_rate": 0.034482758620689655
+        },
+        "disgust": {
+          "mean_probability": 0.016589608043432236,
+          "median_probability": 0.006439208984375,
+          "std_probability": 0.02480778656899929,
+          "minimum_probability": 0.00012826919555664062,
+          "q25_probability": 0.0028667449951171875,
+          "q75_probability": 0.0173797607421875,
+          "maximum_probability": 0.114990234375,
+          "activation_count": 1,
+          "activation_rate": 0.034482758620689655
+        },
+        "fear": {
+          "mean_probability": 0.03938763588666916,
+          "median_probability": 0.007518768310546875,
+          "std_probability": 0.06667052209377289,
+          "minimum_probability": 0.0009508132934570312,
+          "q25_probability": 0.00391387939453125,
+          "q75_probability": 0.03265380859375,
+          "maximum_probability": 0.26123046875,
+          "activation_count": 5,
+          "activation_rate": 0.1724137931034483
+        },
+        "joy": {
+          "mean_probability": 0.19691115617752075,
+          "median_probability": 0.046722412109375,
+          "std_probability": 0.27339303493499756,
+          "minimum_probability": 0.0002715587615966797,
+          "q25_probability": 0.0090179443359375,
+          "q75_probability": 0.2427978515625,
+          "maximum_probability": 0.95361328125,
+          "activation_count": 10,
+          "activation_rate": 0.3448275862068966
+        },
+        "sadness": {
+          "mean_probability": 0.2672417163848877,
+          "median_probability": 0.1094970703125,
+          "std_probability": 0.3081136643886566,
+          "minimum_probability": 0.001987457275390625,
+          "q25_probability": 0.01085662841796875,
+          "q75_probability": 0.54345703125,
+          "maximum_probability": 0.9833984375,
+          "activation_count": 11,
+          "activation_rate": 0.3793103448275862
+        },
+        "surprise": {
+          "mean_probability": 0.10678288340568542,
+          "median_probability": 0.0206451416015625,
+          "std_probability": 0.18461887538433075,
+          "minimum_probability": 0.0011739730834960938,
+          "q25_probability": 0.008880615234375,
+          "q75_probability": 0.0894775390625,
+          "maximum_probability": 0.79052734375,
+          "activation_count": 5,
+          "activation_rate": 0.1724137931034483
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "n_neutral": 29,
+      "no_emotions_count": 11,
+      "no_emotions_percentage": 37.93103448275862,
+      "at_least_one_aligned_count": 16,
+      "at_least_one_aligned_percentage": 55.172413793103445,
+      "per_label": {
+        "anger": {
+          "mean_probability": 0.0666923001408577,
+          "median_probability": 0.0226287841796875,
+          "std_probability": 0.1410643607378006,
+          "minimum_probability": 0.0006642341613769531,
+          "q25_probability": 0.005062103271484375,
+          "q75_probability": 0.05865478515625,
+          "maximum_probability": 0.6650390625,
+          "activation_count": 2,
+          "activation_rate": 0.06896551724137931
+        },
+        "disgust": {
+          "mean_probability": 0.010585447773337364,
+          "median_probability": 0.004924774169921875,
+          "std_probability": 0.012880319729447365,
+          "minimum_probability": 0.0003612041473388672,
+          "q25_probability": 0.0014553070068359375,
+          "q75_probability": 0.01384735107421875,
+          "maximum_probability": 0.046539306640625,
+          "activation_count": 0,
+          "activation_rate": 0.0
+        },
+        "fear": {
+          "mean_probability": 0.04850739613175392,
+          "median_probability": 0.008575439453125,
+          "std_probability": 0.13050520420074463,
+          "minimum_probability": 0.0013513565063476562,
+          "q25_probability": 0.0035800933837890625,
+          "q75_probability": 0.026763916015625,
+          "maximum_probability": 0.705078125,
+          "activation_count": 1,
+          "activation_rate": 0.034482758620689655
+        },
+        "joy": {
+          "mean_probability": 0.21335716545581818,
+          "median_probability": 0.10357666015625,
+          "std_probability": 0.259991317987442,
+          "minimum_probability": 0.00018966197967529297,
+          "q25_probability": 0.01302337646484375,
+          "q75_probability": 0.353759765625,
+          "maximum_probability": 0.935546875,
+          "activation_count": 6,
+          "activation_rate": 0.20689655172413793
+        },
+        "sadness": {
+          "mean_probability": 0.23170556128025055,
+          "median_probability": 0.097900390625,
+          "std_probability": 0.27075842022895813,
+          "minimum_probability": 0.0028667449951171875,
+          "q25_probability": 0.0162811279296875,
+          "q75_probability": 0.4697265625,
+          "maximum_probability": 0.96923828125,
+          "activation_count": 9,
+          "activation_rate": 0.3103448275862069
+        },
+        "surprise": {
+          "mean_probability": 0.1499008983373642,
+          "median_probability": 0.05126953125,
+          "std_probability": 0.2156233787536621,
+          "minimum_probability": 0.004199981689453125,
+          "q25_probability": 0.0345458984375,
+          "q75_probability": 0.13525390625,
+          "maximum_probability": 0.8779296875,
+          "activation_count": 4,
+          "activation_rate": 0.13793103448275862
+        }
+      }
+    }
+  ],
+  "summary": {
+    "aggregation": "mean and population standard deviation (ddof=0) across seeds",
+    "threshold_based": {
+      "macro_f1": {
+        "mean": 0.4060187599160125,
+        "std": 0.02160434747991015
+      },
+      "micro_f1": {
+        "mean": 0.4339076186632111,
+        "std": 0.020424881846520037
+      },
+      "per_label": {
+        "anger": {
+          "precision": {
+            "mean": 0.6672494172494172,
+            "std": 0.05913698244742361
+          },
+          "recall": {
+            "mean": 0.5116279069767442,
+            "std": 0.03288868749704873
+          },
+          "f1": {
+            "mean": 0.5765155761268509,
+            "std": 0.017076157453263515
+          },
+          "one_vs_rest_accuracy": {
+            "mean": 0.7454068241469817,
+            "std": 0.01855923310200909
+          }
+        },
+        "joy": {
+          "precision": {
+            "mean": 0.7317460317460317,
+            "std": 0.02529742452461782
+          },
+          "recall": {
+            "mean": 0.2751322751322751,
+            "std": 0.0539578784507173
+          },
+          "f1": {
+            "mean": 0.3971400193708783,
+            "std": 0.05659697905170656
+          },
+          "one_vs_rest_accuracy": {
+            "mean": 0.5905511811023622,
+            "std": 0.019287320809316374
+          }
+        },
+        "sadness": {
+          "precision": {
+            "mean": 0.2609710550887021,
+            "std": 0.051881677803204636
+          },
+          "recall": {
+            "mean": 0.23809523809523805,
+            "std": 0.038880789567986955
+          },
+          "f1": {
+            "mean": 0.24440068425030828,
+            "std": 0.027457545977509757
+          },
+          "one_vs_rest_accuracy": {
+            "mean": 0.7559055118110236,
+            "std": 0.03579575248552721
+          }
+        }
+      }
+    },
+    "three_class_argmax": {
+      "accuracy": {
+        "mean": 0.49868766404199477,
+        "std": 0.022578281540794276
+      },
+      "macro_f1": {
+        "mean": 0.4744497614159328,
+        "std": 0.026719082205208886
+      },
+      "per_label": {
+        "anger": {
+          "precision": {
+            "mean": 0.4905184781071306,
+            "std": 0.02298579421509231
+          },
+          "recall": {
+            "mean": 0.5813953488372093,
+            "std": 0.03797658515942914
+          },
+          "f1": {
+            "mean": 0.5316653604228211,
+            "std": 0.02605087859336789
+          }
+        },
+        "joy": {
+          "precision": {
+            "mean": 0.6548463356973996,
+            "std": 0.044227628685271185
+          },
+          "recall": {
+            "mean": 0.4603174603174603,
+            "std": 0.04672889347263413
+          },
+          "f1": {
+            "mean": 0.5396316102198455,
+            "std": 0.04268789024368107
+          }
+        },
+        "sadness": {
+          "precision": {
+            "mean": 0.2934472934472934,
+            "std": 0.028418714164188032
+          },
+          "recall": {
+            "mean": 0.4444444444444444,
+            "std": 0.08093681767607595
+          },
+          "f1": {
+            "mean": 0.35205231360513184,
+            "std": 0.04472522335356464
+          }
+        }
+      }
+    },
+    "neutral": {
+      "no_emotions_percentage": {
+        "mean": 27.586206896551726,
+        "std": 8.44651635442475
+      },
+      "at_least_one_aligned_percentage": {
+        "mean": 58.62068965517242,
+        "std": 7.449127239549267
+      },
+      "per_label": {
+        "anger": {
+          "mean_probability": {
+            "mean": 0.0691618671019872,
+            "std": 0.0030140088804755474
+          },
+          "median_probability": {
+            "mean": 0.009218851725260416,
+            "std": 0.009499276676000035
+          },
+          "activation_rate": {
+            "mean": 0.06896551724137931,
+            "std": 0.028155054514749173
+          }
+        },
+        "disgust": {
+          "mean_probability": {
+            "mean": 0.013370228620866934,
+            "std": 0.002470376769956862
+          },
+          "median_probability": {
+            "mean": 0.005373636881510417,
+            "std": 0.0007565826928908553
+          },
+          "activation_rate": {
+            "mean": 0.034482758620689655,
+            "std": 0.028155054514749173
+          }
+        },
+        "fear": {
+          "mean_probability": {
+            "mean": 0.041092853993177414,
+            "std": 0.005491799487072896
+          },
+          "median_probability": {
+            "mean": 0.00677490234375,
+            "std": 0.0018501583241106719
+          },
+          "activation_rate": {
+            "mean": 0.12643678160919541,
+            "std": 0.06502131321255611
+          }
+        },
+        "joy": {
+          "mean_probability": {
+            "mean": 0.23099997142950693,
+            "std": 0.03719084368741844
+          },
+          "median_probability": {
+            "mean": 0.075347900390625,
+            "std": 0.023212344781462443
+          },
+          "activation_rate": {
+            "mean": 0.28735632183908044,
+            "std": 0.0586094196964688
+          }
+        },
+        "sadness": {
+          "mean_probability": {
+            "mean": 0.23435242970784506,
+            "std": 0.025841278039680653
+          },
+          "median_probability": {
+            "mean": 0.07909138997395833,
+            "std": 0.0351205957013209
+          },
+          "activation_rate": {
+            "mean": 0.2758620689655172,
+            "std": 0.10151449271641202
+          }
+        },
+        "surprise": {
+          "mean_probability": {
+            "mean": 0.12455605467160542,
+            "std": 0.01839906646381782
+          },
+          "median_probability": {
+            "mean": 0.029719034830729168,
+            "std": 0.015301689028934456
+          },
+          "activation_rate": {
+            "mean": 0.14942528735632185,
+            "std": 0.016255328303139027
+          }
+        }
+      }
+    }
+  }
+}

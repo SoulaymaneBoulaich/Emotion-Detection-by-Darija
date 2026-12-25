@@ -1,0 +1,29 @@
+darija_bert:
+  model_name: SI2M-Lab/DarijaBERT
+  labels: [anger, disgust, fear, joy, sadness, surprise]
+  target_labels: [anger, fear, joy, sadness]
+  data_dir: data/raw/ary
+  text_column: text
+  output_root: /content/drive/MyDrive/darija-emotion/outputs
+  variant: raw
+  train_sources: [brighter]
+  hparams:
+    lr: 2.0e-5
+    batch_size: 16
+    epochs: 5
+    max_length: 128
+    weight_decay: 0.01
+    warmup_ratio: 0.1
+    dropout: 0.1
+    use_pos_weight: false
+    use_amp: true
+  seed: 42
+  seeds: [42, 43, 44]
+  search:
+    n_trials: 12
+    seed: 42
+    grid:
+      lr: [1.0e-5, 2.0e-5, 3.0e-5, 5.0e-5]
+      batch_size: [16, 32]
+      epochs: [3, 5, 8]
+      max_length: [64, 128]

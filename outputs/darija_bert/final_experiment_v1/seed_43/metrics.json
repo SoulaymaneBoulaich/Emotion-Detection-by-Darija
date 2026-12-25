@@ -1,0 +1,62 @@
+{
+  "seed": 43,
+  "hyperparameters": {
+    "lr": 3e-05,
+    "batch_size": 16,
+    "epochs": 5,
+    "max_length": 64
+  },
+  "runtime_seconds": 96.19245949800006,
+  "best_checkpoint_epoch": 5,
+  "test_metrics": {
+    "primary_target_macro_f1": 0.5576794071267033,
+    "six_label_macro_f1": 0.5184804862938353,
+    "six_label_micro_f1": 0.5428571428571428,
+    "hamming_loss": 0.1510673234811166,
+    "exact_match_ratio": 0.3916256157635468,
+    "per_label": {
+      "anger": {
+        "precision": 0.6094674556213018,
+        "recall": 0.533678756476684,
+        "f1": 0.569060773480663,
+        "support": 193,
+        "prevalence": 0.2376847267150879
+      },
+      "disgust": {
+        "precision": 0.2804878048780488,
+        "recall": 0.5897435897435898,
+        "f1": 0.38016528925619836,
+        "support": 39,
+        "prevalence": 0.04802955687046051
+      },
+      "fear": {
+        "precision": 0.2866666666666667,
+        "recall": 0.6825396825396826,
+        "f1": 0.40375586854460094,
+        "support": 63,
+        "prevalence": 0.07758620381355286
+      },
+      "joy": {
+        "precision": 0.6411764705882353,
+        "recall": 0.7171052631578947,
+        "f1": 0.6770186335403726,
+        "support": 152,
+        "prevalence": 0.18719211220741272
+      },
+      "sadness": {
+        "precision": 0.5486111111111112,
+        "recall": 0.6171875,
+        "f1": 0.5808823529411765,
+        "support": 128,
+        "prevalence": 0.15763546526432037
+      },
+      "surprise": {
+        "precision": 0.418848167539267,
+        "recall": 0.6201550387596899,
+        "f1": 0.5,
+        "support": 129,
+        "prevalence": 0.1588670015335083
+      }
+    }
+  }
+}
