@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team results · Beyond Sentiment</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4fb;color:#192e51;font:17px/1.55 system-ui,sans-serif}main,header{max-width:1080px;margin:auto;padding:24px clamp(16px,5vw,64px)}header{display:flex;justify-content:space-between;border-bottom:1px solid #abb9ca}h1,h2,blockquote{font-family:Georgia,serif}h1{font-size:clamp(40px,7vw,78px);line-height:1;margin:28px 0}blockquote{margin:18px 0;padding:24px;background:#192e51;color:white;font-size:1.5rem;border-radius:10px}table{border-collapse:collapse;width:100%;background:white}th,td{padding:10px;text-align:left;border-bottom:1px solid #ccd9e2}form{display:flex;flex-wrap:wrap;gap:14px;align-items:end}label{display:grid}button,input,select{font:inherit;padding:6px}a{color:#184f87}section{margin:40px 0}nav{display:flex;gap:20px;margin:16px 0}
+</style><header><strong>Beyond Sentiment</strong><a href="./">Live emotion lab</a></header><main>
+<h1>Five ways to read Darija</h1><p>Compare the team's systems on the same {{ count }} Moroccan Arabic test messages, then inspect how each system interpreted one sentence.</p>
+<section><h2>Test performance</h2><table><thead><tr><th>System</th><th>Target macro-F1</th><th>Micro-F1</th></tr></thead><tbody>
+{% for s in scores %}<tr><td>{{ s.Model }}</td><td>{{ "%.4f"|format(s["Macro-F1"]|float) }}</td><td>{{ "%.4f"|format(s["Micro-F1"]|float) }}</td></tr>{% endfor %}
+</tbody></table><p>Macro-F1 weights anger, fear, joy and sadness equally. Micro-F1 pools all six emotions. Neural scores average three training seeds.</p></section>
+<section><h2>Explore a test message</h2><form><label>Example (1–{{ count }})<input type="number" min="1" max="{{ count }}" name="sample" required value="{{ index }}"></label><label>Transformer seed<select name="seed">{% for n in [42,43,44] %}<option {% if seed==n %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label><button>Load message</button></form>
+<nav>{% if index>1 %}<a href="?sample={{ index-1 }}&amp;seed={{ seed }}">Previous</a>{% endif %}{% if index<count %}<a href="?sample={{ index+1 }}&amp;seed={{ seed }}">Next message</a>{% endif %}</nav>
+<blockquote dir="auto">{{ row.text }}</blockquote><p><strong>Annotated emotions</strong> · {{ row.gold|join(", ") or "None" }}</p>
+<table><tr><th>System</th><th>Saved prediction</th></tr>{% for name, prediction in row.models.items() %}<tr><td>{{ {"tfidf_logreg":"TF-IDF + LR","majority":"Majority","bilstm_best_dev_seed":"BiLSTM (selected run)"}.get(name,name) }}</td><td>{{ prediction|join(", ") or "None" }}</td></tr>{% endfor %}</table></section>
+<p>Ilham Fares · Data preparation and XLM-R<br>Soulaymane Boulaich · DarijaBERT<br>Tasnim Touil · Baselines and team evaluation</p></main></html>
