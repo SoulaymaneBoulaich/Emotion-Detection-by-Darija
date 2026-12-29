@@ -177,7 +177,7 @@ class DarijaBertInference:
         self._thresholds = thresholds
         self._device = device
 
-    def predict(self, text: str, seed: int) -> Dict[str, Any]:
+    def predict(self, text: str, seed: int, *, explain: bool = False) -> Dict[str, Any]:
         if seed not in SEEDS:
             raise ValueError(f"Seed must be one of {SEEDS}, got {seed}.")
         if not isinstance(text, str) or not text.strip():
@@ -201,6 +201,14 @@ class DarijaBertInference:
                 max_length=int(self._metadata["hyperparameters"]["max_length"]),
                 shuffle=False,
             )
+            trace = {}
+            if explain:
+                batch = next(iter(loader))
+                ids = batch["input_ids"][0].tolist()
+                mask = batch["attention_mask"][0].tolist()
+                trace = {"tokens": self._tokenizer.convert_ids_to_tokens(ids),
+                         "ids": ids, "mask": mask}
+                loader = [batch]
             probabilities = train_module.predict(self._model, loader, self._device)
             if probabilities.shape != (1, len(LABEL_ORDER)):
                 raise ValueError(
@@ -220,6 +228,7 @@ class DarijaBertInference:
                     self.experiment_dir, f"seed_{seed}", "best_model.pt"
                 ),
                 "device": str(self._device),
+                **({"trace": trace} if explain else {}),
             }
 
 

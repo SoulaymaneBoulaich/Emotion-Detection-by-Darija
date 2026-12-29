@@ -1,5 +1,6 @@
 """Read the submitted test predictions by sample ID and fit the team baseline."""
 import csv
+import json
 from functools import lru_cache
 from pathlib import Path
 
@@ -21,19 +22,34 @@ def labels(row, prefix=""):
 def archive(seed):
     records = {}
     for row in read_table("data/raw/ary/test.csv"):
-        records[row["id"]] = dict(id=row["id"], text=row["text"], gold=labels(row), models={})
+        records[row["id"]] = dict(id=row["id"], text=row["text"], gold=labels(row), models={}, evidence={})
     for row in read_table("outputs/colab_baselines/test_predictions.csv"):
         records[row["id"]]["models"][row["model"]] = labels(row)
     for name, directory in [("DarijaBERT", "darija_bert/final_experiment_v1"), ("XLM-R", "xlmr_colab")]:
-        for row in read_table(f"outputs/{directory}/seed_{seed}/test_predictions.csv"):
+        folder = PROJECT / "outputs" / directory / f"seed_{seed}"
+        thresholds = json.loads((folder / "thresholds.json").read_text(encoding="utf8"))
+        for row in read_table(folder / "test_predictions.csv"):
+            records[row["sample_id"]]["evidence"][name] = {
+                label: [float(row["prob_" + label]), thresholds[label]] for label in LABEL_ORDER
+            }
             records[row["sample_id"]]["models"][name] = labels(row, "pred_")
     return list(records.values())
 
 
 @lru_cache(maxsize=1)
-def baseline():
+def training_split():
     from src.models.darija_bert.data import load_split
+    return load_split(PROJECT / "data/raw/ary/train.csv", list(LABEL_ORDER))
+
+
+@lru_cache(maxsize=1)
+def baseline():
     from src.models.baselines.tfidf_logreg import fit_tfidf_logreg
-    texts, targets = load_split(PROJECT / "data/raw/ary/train.csv", list(LABEL_ORDER))
-    return fit_tfidf_logreg(texts, targets)
+    return fit_tfidf_logreg(*training_split())
+
+
+@lru_cache(maxsize=1)
+def majority():
+    from src.models.baselines.majority_baseline import MajorityBaseline
+    return MajorityBaseline().fit(training_split()[1])
 

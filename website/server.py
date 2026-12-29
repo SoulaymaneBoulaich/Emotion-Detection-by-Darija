@@ -4,8 +4,9 @@ from pathlib import Path
 
 from flask import Flask, jsonify, request, send_from_directory
 
+from src.data_pipeline.normalize import normalize
 from ui.app import DarijaBertInference, LABEL_ORDER, SEEDS, build_prediction_rows
-from website.team import archive, baseline, read_table
+from website.team import archive, baseline, majority, read_table
 
 ROOT = Path(__file__).resolve().parent
 app = Flask(__name__, static_folder=None)
@@ -34,18 +35,32 @@ def predict():
     seed = data.get("seed", 42)
     if not isinstance(text, str) or not text.strip() or len(text) > 1000:
         return jsonify(error="Use 1 to 1,000 characters."), 400
-    if engine not in ("tfidf", "darija") or type(seed) is not int or seed not in SEEDS:
+    if engine not in ("tfidf", "darija", "majority") or type(seed) is not int or seed not in SEEDS:
         return jsonify(error="Choose a listed model and checkpoint."), 400
     try:
-        if engine == "tfidf":
-            from src.models.baselines.tfidf_logreg import predict_tfidf_logreg
-            _, scores = predict_tfidf_logreg(baseline(), [text.strip()])
-            rows = [[42, label.title(), float(p), 0.5,
-                     "Activated" if p >= 0.5 else "Not activated"]
-                    for label, p in zip(LABEL_ORDER, scores[0])]
+        if engine == "darija":
+            result = model.predict(text.strip(), seed, explain=True)
+            trace = dict(result["trace"], device=result["device"], model=result["model_name"])
+            rows = build_prediction_rows([result])
         else:
-            rows = build_prediction_rows([model.predict(text.strip(), seed)])
-        return jsonify(rows=rows)
+            if engine == "tfidf":
+                from src.models.baselines.tfidf_logreg import predict_tfidf_logreg
+                pipeline = baseline()
+                decisions, scores = predict_tfidf_logreg(pipeline, [text.strip()])
+                vectorizer = pipeline.named_steps["tfidf"]
+                vector = vectorizer.transform([text.strip()]).getrow(0)
+                names = vectorizer.get_feature_names_out()
+                features = sorted(zip(vector.indices, vector.data), key=lambda f: -f[1])
+                trace = {"features": [[str(names[i]), float(weight)] for i, weight in features[:12]],
+                         "feature_count": vector.nnz}
+            else:
+                fitted = majority()
+                decisions, scores = fitted.predict(1), fitted.predict_proba(1)
+                trace = {"rule": "Predict each emotion only when its training prevalence exceeds 50%."}
+            rows = [[None, label.title(), float(p), 0.5,
+                     "Activated" if active else "Not activated"]
+                    for label, p, active in zip(LABEL_ORDER, scores[0], decisions[0])]
+        return jsonify(rows=rows, trace=trace, normalized_preview=normalize(text.strip()))
     except Exception:
         app.logger.exception("Prediction failed")
         return jsonify(error="Inference failed. Check the runtime and checkpoint files, then retry."), 503
