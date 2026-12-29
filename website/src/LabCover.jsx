@@ -13,7 +13,7 @@ function arc(radius, value) {
 export default function LabCover({rows,busy}) {
   const active=rows.filter(r=>r[4]==='Activated').length;
   return <section className="labcover" aria-label="Live prediction overview">
-    <div className="covercopy"><h1>Emotion<br/>in Darija<span>.</span></h1><p>One message. Six possible emotions.<br/>Explore what the model hears in Moroccan Arabic.</p></div>
+    <div className="covercopy"><div className="arabicprint" lang="ary" aria-hidden="true">إحساس</div><h1>Emotion<br/>in Darija<span>.</span></h1><p>One message. Six possible emotions.<br/>Explore what the model hears in Moroccan Arabic.</p></div>
     <figure className="dial"><svg viewBox="0 0 300 262" aria-hidden="true">
       {Array.from({length:37},(_,i)=>{
         const a=point(117,i/36),b=point(i%3===0?124:120,i/36);

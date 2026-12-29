@@ -1,0 +1,44 @@
+/* The lab is arranged like a set of printed emotion studies on pink paper. */
+:root{--ink:#242523;--indigo:#393467;--line:#d1cec6}
+body{background:#f5d4e2;color:var(--ink)}
+main.shell,.mast,footer.shell{background:#fffcf4}
+header{background:transparent;color:var(--ink)}
+.mast{align-items:end;min-height:78px;border-bottom:2px solid var(--ink)}
+.mast strong,.cinemabar strong{background:#ffdf73;color:#242523;border-radius:8px 18px 8px 18px;padding:6px 16px;font-weight:800;letter-spacing:-.05em;transform:rotate(-2deg)}
+.mast strong{margin-bottom:12px}
+.mast nav{align-self:stretch;align-items:end;gap:5px}
+.mast nav a{color:#242523;background:#bfdfeb;padding:14px 19px 10px;border-radius:18px 18px 0 0;font-weight:700}
+.mast nav a[aria-current]{color:#242523;background:#ff996a;box-shadow:inset 0 -4px #242523}
+main.shell{display:flow-root;padding-bottom:24px}
+.labcover{overflow:visible;background:none;box-shadow:none;padding:0;gap:10px;grid-template-columns:1.45fr 1fr;margin:20px 0 12px;color:var(--ink)}
+.labcover:before{display:none}
+.covercopy,.dial{position:relative;overflow:hidden;border-radius:17px;align-self:stretch}
+.covercopy{isolation:isolate;background:#ff885b;padding:clamp(25px,4vw,52px)}
+.covercopy h1,.intro h1,.cinema h1{font-family:"Arial Black","Segoe UI",sans-serif;font-weight:900;letter-spacing:-.075em}
+.covercopy h1{position:relative;font-size:clamp(3.2rem,6.6vw,6.3rem);line-height:.87}
+.covercopy h1 span,.filmheading h1 span{color:#443356}
+.covercopy p{position:relative;color:#34261d;font-weight:550;max-width:34ch}
+.arabicprint{position:absolute;right:-.18em;bottom:-.24em;z-index:-1;color:#b53b3036;font:900 clamp(6rem,13vw,13rem)/1.4 Tahoma,sans-serif;transform:rotate(-12deg)}
+.dial{width:100%;display:grid;align-content:center;justify-items:center;background:repeating-radial-gradient(ellipse at 110% 105%,transparent 0 34px,#95ad6133 35px 37px),#c6dc85;padding:9px}
+.dial svg{width:min(100%,275px);background:#2b2b43;border-radius:46% 46% 36% 36%;transform:rotate(-3deg);box-shadow:5px 6px 0 #95af63}
+.dial figcaption{color:#2c3524;font-weight:650;margin:12px 0 0}
+.studio{border:0;gap:10px;background:none;box-shadow:none;border-radius:0;overflow:visible}
+.studio .editor,.studio .output{border:0;border-radius:16px;align-self:stretch}
+.studio .editor{background:#f5c4dc}
+.studio .output{background:#d1e7ed}
+.studio h2,.panel h2,.walk h3{font-family:"Segoe UI",sans-serif;font-weight:800;letter-spacing:-.055em}
+.studio .primary{background:#302a40;border-radius:12px}
+.studio .output [role=status]{border-color:#49687e;color:#283d52}
+.studio .track{background:#ffffffa6}
+.replayintro{color:#3d3046;border-color:#a67895;background:#ffeff6;font-size:.84rem}
+.panel{background:#fffef9;border-color:#dfdcd4}.graphpair figure:nth-child(1){background:#f6e7be}.graphpair figure:nth-child(2){background:#d8e7d9}.walk{background:#efe8f7}
+.intro{background:#e6d6f1;border-radius:18px;margin:20px 0 14px;padding:clamp(22px,4vw,50px)}
+footer.shell{margin-block:0!important;color:#444044}
+.screening{background:#f5d4e2;color:#252323}
+.cinema{box-sizing:border-box;background:#fffcf4;border-radius:22px;padding:clamp(16px,3vw,36px);box-shadow:8px 8px 0 #dda9c4}
+.cinemabar button{color:#242523;background:#c2de92;border:0;font-weight:700}.filmheading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.filmheading h1{font-size:clamp(2rem,5vw,4.7rem);line-height:.98;margin:.4em 0}
+.filmheading .frieze{display:flex}.filmheading .tile{width:27px;height:28px}
+.cinema video{max-height:58svh;border:0;border-radius:12px}
+.cinema p{color:#524755}
+@media(max-width:740px){.labcover{grid-template-columns:1.3fr 1fr}.covercopy{padding:18px 13px}.covercopy h1{font-size:clamp(2.4rem,8vw,4rem)}.covercopy p{font-size:.8rem}.dial figcaption{font-size:.65rem}.mast nav a{padding:11px 8px}.mast strong{padding:4px 9px}.studio{grid-template-columns:1fr}.filmheading .frieze{display:none}.screening{padding:12px}.cinema{box-shadow:4px 4px 0 #dda9c4}.intro{margin-top:12px}}

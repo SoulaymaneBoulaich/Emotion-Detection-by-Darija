@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.208
+One sentence can express several emotions. Our lab looks for six.
+
+00:00:10.208 --> 00:00:22.875
+This BRIGHTER test message reports 43 infections and one death. Human annotations: fear and sadness.
+
+00:00:22.875 --> 00:00:37.333
+Each piece has a vocabulary ID. The attention mask keeps the real token positions visible to DarijaBERT.
+
+00:00:37.333 --> 00:00:50.625
+The classifier reads the first contextual vector. Each bar is a sigmoid score; each white marker is its cutoff.
+
+00:00:50.625 --> 00:01:03.708
+Fear and sadness cross their cutoffs. Enter your own message to see how the six decisions change.

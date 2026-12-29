@@ -4,9 +4,9 @@ import './style.css';
 import EmotionGraphs from './EmotionGraphs';
 import LabCover from './LabCover';
 import './lab.css';
+import './gallery.css';
 import TokenDemo from './TokenDemo';
 
-const example = 'كورونا .. 43 حالة تقاست بالفيروس فالداخلة وحالة وفاة';
 const emotionNames = ['Anger','Disgust','Fear','Joy','Sadness','Surprise'];
 const modelNames = {majority:'Majority', tfidf_logreg:'TF-IDF + LR', bilstm_best_dev_seed:'BiLSTM · selected run'};
 async function api(path, options) {
@@ -21,13 +21,12 @@ function Seed({value,onChange,disabled=false}) {
 function Frieze() {
   return <div className="frieze" aria-hidden="true">{emotionNames.map((name,i)=><div key={name} className={'tile tile'+i}><i/><i/><b/></div>)}</div>;
 }
-function Lab() {
-  const [guided,setGuided]=useState(true), [text,setText]=useState(example);
+function Lab({showIntro}) {
+  const [text,setText]=useState('');
   const [engine,setEngine]=useState('darija'), [seed,setSeed]=useState(42);
   const [rows,setRows]=useState([]), [busy,setBusy]=useState(false), [error,setError]=useState('');
   const [trace,setTrace]=useState(null);
   const current=useRef(0);
-  const draft=useRef('');
   function clear() { current.current++; setRows([]); setError(''); setBusy(false); }
   async function predict(input,model,checkpoint) {
     const id=++current.current;
@@ -38,21 +37,18 @@ function Lab() {
     } catch(e) { if(current.current===id) setError(e.message); }
     finally { if(current.current===id) setBusy(false); }
   }
-  useEffect(()=>{predict(example,'darija',42);return ()=>{current.current++}},[]);
-  function switchMode(demo) {
-    clear();setGuided(demo);setText(demo?example:draft.current);setEngine('darija');setSeed(42);
-    if(demo) predict(example,'darija',42);
-  }
+  useEffect(()=>()=>{current.current++},[]);
   const active=rows.filter(r=>r[4]==='Activated').map(r=>r[1]);
   return <><LabCover rows={rows} busy={busy}/>
   <div className="workbench studio"><section className="editor">
-    <div className="modes">{[[true,'Guided demo'],[false,'Your text']].map(([mode,label])=><button key={label} aria-pressed={guided===mode} onClick={()=>{if(mode!==guided)switchMode(mode)}}><span aria-hidden="true" className="modeicon">{mode?'▷':'✎'}</span>{label}</button>)}</div>
-    <h2>{guided?'A message from Dakhla':'Analyze a message'}</h2>
-    <div className="inputmeta"><label htmlFor="sentence">Moroccan Darija</label><small>{guided?'BRIGHTER · test example':text.length+' / 1000'}</small></div><textarea id="sentence" dir="auto" lang="ary" maxLength={1000} readOnly={guided} value={text} onChange={e=>{clear();draft.current=e.target.value;setText(e.target.value)}} placeholder="كتب شي جملة بالدارجة…"/>
-    <p className="note">{guided?'This test message reports infections and a death in Dakhla. Its human annotations are fear and sadness.':'Enter up to 1,000 characters in Arabic or Latin script.'}</p>
-    <div className="controls"><label>Live model<select disabled={guided} value={engine} onChange={e=>{clear();setEngine(e.target.value)}}><option value="darija">DarijaBERT</option><option value="tfidf">Character TF-IDF + LR</option><option value="majority">Training majority</option></select></label>
-    {engine==='darija'&&<Seed value={seed} disabled={guided} onChange={n=>{clear();setSeed(n)}}/>}</div>
-    <button className="primary" disabled={busy||!text.trim()} onClick={()=>predict(text,engine,seed)}>{busy?'Running inference…':guided?'Replay prediction':'Predict emotions'}</button>
+    <button className="replayintro" onClick={showIntro}>Watch the introduction</button>
+    <h2>Analyze your message</h2>
+    <div className="inputmeta"><label htmlFor="sentence">Moroccan Darija</label><small>{text.length} / 1000</small></div>
+    <textarea id="sentence" dir="auto" lang="ary" maxLength={1000} value={text} onChange={e=>{clear();setText(e.target.value)}} placeholder="كتب شي جملة بالدارجة…"/>
+    <p className="note">Enter up to 1,000 characters in Arabic or Latin script.</p>
+    <div className="controls"><label>Live model<select value={engine} onChange={e=>{clear();setEngine(e.target.value)}}><option value="darija">DarijaBERT</option><option value="tfidf">Character TF-IDF + LR</option><option value="majority">Training majority</option></select></label>
+    {engine==='darija'&&<Seed value={seed} onChange={n=>{clear();setSeed(n)}}/>}</div>
+    <button className="primary" disabled={busy||!text.trim()} onClick={()=>predict(text,engine,seed)}>{busy?'Running inference…':'Predict emotions'}</button>
   </section><section className="output"><h2>Emotion scores</h2><p role="status">{error || (busy?'Reading the message…':rows.length?(active.length?'Detected · '+active.join(' + '):'No emotion reached its cutoff.'):'Ready for your message.')}</p>
     {emotionNames.map((label,i)=>{const r=rows.find(x=>x[1]===label);return <div className="score" key={label}><span className="emotionlabel"><i className={'color'+i}/>{label}</span><div className="track">{r&&<><i className={'fill color'+i} style={{width:r[2]*100+'%'}}/><b style={{left:r[3]*100+'%'}}/></>}</div><small>{r?r[2].toFixed(3)+' / '+r[3].toFixed(2):'—'}</small></div>})}
     <p className="legend">Bar = model score · Marker = activation threshold</p></section></div>
@@ -81,7 +77,21 @@ function Results() {
 }
 function App() {
   const results=location.pathname.endsWith('/results');
-  return <><header><div className="shell mast"><strong>Beyond Sentiment</strong><nav aria-label="Main navigation"><a aria-current={!results?'page':undefined} href="./">Live lab</a><a aria-current={results?'page':undefined} href="./results">Team results</a></nav></div></header>
-  <main className="shell">{results?<Results/>:<Lab/>}</main><footer className="shell"><strong>Beyond Sentiment</strong><div>Soulaymane Boulaich · Ilham Fares · Tasnim Touil<br/>Supervised by Pr. Anass Belcaid · ENSA Tétouan</div></footer></>;
+  const [intro,setIntro]=useState(()=>!results && sessionStorage.getItem('intro-viewed')!=='yes');
+  function enterLab() {
+    sessionStorage.setItem('intro-viewed','yes');
+    setIntro(false);
+    requestAnimationFrame(()=>document.querySelector('#sentence')?.focus({preventScroll:true}));
+  }
+  return <>{intro && <main className="screening"><div className="cinema">
+    <div className="cinemabar"><strong>Beyond Sentiment</strong><button onClick={enterLab}>Skip to lab</button></div>
+    <div className="filmheading"><h1>Darija emotion lab<span>.</span></h1><Frieze/></div>
+    <video autoPlay muted controls playsInline preload="auto" poster="./assets/intro-poster.png" onEnded={enterLab} aria-label="Introduction to the Darija emotion lab">
+      <source src="./assets/intro.mp4" type="video/mp4"/>
+      <track kind="captions" srcLang="en" label="English" src="./assets/intro.vtt"/>
+    </video>
+    <p>Unmute for narration. The live lab opens when the film ends.</p>
+  </div></main>}<div hidden={intro}><header><div className="shell mast"><strong className="wordmark">Beyond Sentiment</strong><nav aria-label="Main navigation"><a aria-current={!results?'page':undefined} href="./">Live lab</a><a aria-current={results?'page':undefined} href="./results">Team results</a></nav></div></header>
+  <main className="shell">{results?<Results/>:<Lab showIntro={()=>setIntro(true)}/>}</main><footer className="shell"><strong>Beyond Sentiment</strong><div>Soulaymane Boulaich · Ilham Fares · Tasnim Touil<br/>Supervised by Pr. Anass Belcaid · ENSA Tétouan</div></footer></div></>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
