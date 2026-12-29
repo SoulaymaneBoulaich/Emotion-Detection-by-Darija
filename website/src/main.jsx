@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import './style.css';
+import TokenDemo from './TokenDemo';
 
 const example = 'كورونا .. 43 حالة تقاست بالفيروس فالداخلة وحالة وفاة';
 const emotionNames = ['Anger','Disgust','Fear','Joy','Sadness','Surprise'];
@@ -52,7 +53,7 @@ function Lab() {
     {emotionNames.map((label,i)=>{const r=rows.find(x=>x[1]===label);return <div className="score" key={label}><span>{label}</span><div className="track">{r&&<><i className={'fill color'+i} style={{width:r[2]*100+'%'}}/><b style={{left:r[3]*100+'%'}}/></>}</div><small>{r?r[2].toFixed(3)+' / '+r[3].toFixed(2):'—'}</small></div>})}
     <p className="legend">Bar = model score · Marker = activation threshold</p></section></div>
     {rows.length>0 && trace && <section className="panel explanation"><h2>Inside this prediction</h2>
-      {engine==='darija' && <><p>The tokenizer produced {trace.mask.filter(Boolean).length} active positions in a sequence of {trace.ids.length}. The encoder uses the attention mask to ignore padding. The classifier reads the first token’s contextual vector and produces six logits. Each sigmoid score is compared with its seed-specific threshold.</p>
+      {engine==='darija' && <><TokenDemo text={text.trim()} trace={trace} rows={rows}/><p>The tokenizer produced {trace.mask.filter(Boolean).length} active positions in a sequence of {trace.ids.length}. The encoder uses the attention mask to ignore padding. The classifier reads the first token’s contextual vector and produces six logits. Each sigmoid score is compared with its seed-specific threshold.</p>
       <details><summary>Inspect token IDs and attention mask</summary><div className="tokens">{trace.tokens.map((token,i)=><span key={i} className={trace.mask[i]?'':'pad'}><b>{token}</b><small>ID {trace.ids[i]} · mask {trace.mask[i]}</small></span>)}</div></details><p className="note">{trace.model} · seed {seed} · {trace.device}</p></>}
       {engine==='tfidf' && <><p>The team’s character vectorizer matched {trace.feature_count} features in this message. Six one-vs-rest logistic regressions use their weights to score the emotions. The decision cutoff is 0.5.</p><details><summary>Highest TF-IDF feature weights</summary><ul>{trace.features.map(([f,w])=><li key={f}><code>{JSON.stringify(f)}</code> · {w.toFixed(4)}</li>)}</ul>{!trace.features.length&&<p>No training-vocabulary features matched. The classifiers use their intercepts.</p>}</details></>}
       {engine==='majority' && <p>{trace.rule} Each bar shows how often the emotion occurs in the training split. Every message receives the same six baseline decisions.</p>}

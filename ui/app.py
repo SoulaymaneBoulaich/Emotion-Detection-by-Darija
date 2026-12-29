@@ -202,6 +202,7 @@ class DarijaBertInference:
                 shuffle=False,
             )
             trace = {}
+            hook = None
             if explain:
                 batch = next(iter(loader))
                 ids = batch["input_ids"][0].tolist()
@@ -209,7 +210,18 @@ class DarijaBertInference:
                 trace = {"tokens": self._tokenizer.convert_ids_to_tokens(ids),
                          "ids": ids, "mask": mask}
                 loader = [batch]
-            probabilities = train_module.predict(self._model, loader, self._device)
+
+                def capture_head(module, inputs, output):
+                    vector = inputs[0][0].detach().float().cpu()
+                    trace.update(cls_width=vector.numel(), cls_preview=vector[:8].tolist(),
+                                 logits=output[0].detach().float().cpu().tolist())
+
+                hook = self._model.classifier.register_forward_hook(capture_head)
+            try:
+                probabilities = train_module.predict(self._model, loader, self._device)
+            finally:
+                if hook is not None:
+                    hook.remove()
             if probabilities.shape != (1, len(LABEL_ORDER)):
                 raise ValueError(
                     "Model returned an unexpected probability shape: "
