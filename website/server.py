@@ -6,7 +6,7 @@ from flask import Flask, jsonify, request, send_from_directory
 
 from src.data_pipeline.normalize import normalize
 from ui.app import DarijaBertInference, LABEL_ORDER, SEEDS, build_prediction_rows
-from website.team import archive, baseline, majority, read_table
+from website.team import archive, baseline, majority, read_table, emotion_context
 
 ROOT = Path(__file__).resolve().parent
 app = Flask(__name__, static_folder=None)
@@ -60,7 +60,7 @@ def predict():
             rows = [[None, label.title(), float(p), 0.5,
                      "Activated" if active else "Not activated"]
                     for label, p, active in zip(LABEL_ORDER, scores[0], decisions[0])]
-        return jsonify(rows=rows, trace=trace, normalized_preview=normalize(text.strip()))
+        return jsonify(rows=rows, trace=trace, normalized_preview=normalize(text.strip()), context=emotion_context())
     except Exception:
         app.logger.exception("Prediction failed")
         return jsonify(error="Inference failed. Check the runtime and checkpoint files, then retry."), 503
@@ -78,7 +78,7 @@ def results():
     records = archive(seed)
     if not 1 <= sample <= len(records):
         return jsonify(error="Example outside the test split."), 400
-    return jsonify(record=records[sample-1], sample=sample, count=len(records), seed=seed,
+    return jsonify(context=emotion_context(), record=records[sample-1], sample=sample, count=len(records), seed=seed,
                    scores=read_table("outputs/team_evaluation/final_model_comparison.csv"))
 
 

@@ -53,3 +53,21 @@ def majority():
     from src.models.baselines.majority_baseline import MajorityBaseline
     return MajorityBaseline().fit(training_split()[1])
 
+
+@lru_cache(maxsize=1)
+def emotion_context():
+    """Per-emotion test evidence shared by the live and archived views."""
+    examples = read_table("data/raw/ary/test.csv")
+    comparison = read_table("outputs/team_evaluation/per_emotion_comparison.csv")
+    result = {}
+    for entry in comparison:
+        label = entry[""]
+        annotated = [row for row in examples if int(row[label])]
+        result[label] = {
+            "support": len(annotated),
+            "total": len(examples),
+            "overlap": {other: sum(int(row[other]) for row in annotated)
+                        for other in LABEL_ORDER if other != label},
+            "f1": {system: float(value) for system, value in entry.items() if system}
+        }
+    return result
