@@ -2,6 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import './style.css';
 import EmotionGraphs from './EmotionGraphs';
+import SculptureIntro from './SculptureIntro';
 import LabCover from './LabCover';
 import './lab.css';
 import './gallery.css';
@@ -41,7 +42,7 @@ function Lab({showIntro}) {
   const active=rows.filter(r=>r[4]==='Activated').map(r=>r[1]);
   return <><LabCover rows={rows} busy={busy}/>
   <div className="workbench studio"><section className="editor">
-    <button className="replayintro" onClick={showIntro}>Watch the introduction</button>
+    <button className="replayintro" onClick={showIntro}>Replay the 3D tour</button>
     <h2>Analyze your message</h2>
     <div className="inputmeta"><label htmlFor="sentence">Moroccan Darija</label><small>{text.length} / 1000</small></div>
     <textarea id="sentence" dir="auto" lang="ary" maxLength={1000} value={text} onChange={e=>{clear();setText(e.target.value)}} placeholder="كتب شي جملة بالدارجة…"/>
@@ -77,21 +78,13 @@ function Results() {
 }
 function App() {
   const results=location.pathname.endsWith('/results');
-  const [intro,setIntro]=useState(()=>!results && sessionStorage.getItem('intro-viewed')!=='yes');
+  const [intro,setIntro]=useState(()=>!results && sessionStorage.getItem('sculpture-viewed')!=='yes');
   function enterLab() {
-    sessionStorage.setItem('intro-viewed','yes');
+    sessionStorage.setItem('sculpture-viewed','yes');
     setIntro(false);
     requestAnimationFrame(()=>document.querySelector('#sentence')?.focus({preventScroll:true}));
   }
-  return <>{intro && <main className="screening"><div className="cinema">
-    <div className="cinemabar"><strong>Beyond Sentiment</strong><button onClick={enterLab}>Skip to lab</button></div>
-    <div className="filmheading"><h1>Darija emotion lab<span>.</span></h1><Frieze/></div>
-    <video autoPlay muted controls playsInline preload="auto" poster="./assets/intro-poster.png" onEnded={enterLab} aria-label="Introduction to the Darija emotion lab">
-      <source src="./assets/intro.mp4" type="video/mp4"/>
-      <track kind="captions" srcLang="en" label="English" src="./assets/intro.vtt"/>
-    </video>
-    <p>Unmute for narration. The live lab opens when the film ends.</p>
-  </div></main>}<div hidden={intro}><header><div className="shell mast"><strong className="wordmark">Beyond Sentiment</strong><nav aria-label="Main navigation"><a aria-current={!results?'page':undefined} href="./">Live lab</a><a aria-current={results?'page':undefined} href="./results">Team results</a></nav></div></header>
+  return <>{intro && <SculptureIntro onEnter={enterLab}/>}<div hidden={intro}><header><div className="shell mast"><strong className="wordmark">Beyond Sentiment</strong><nav aria-label="Main navigation"><a aria-current={!results?'page':undefined} href="./">Live lab</a><a aria-current={results?'page':undefined} href="./results">Team results</a></nav></div></header>
   <main className="shell">{results?<Results/>:<Lab showIntro={()=>setIntro(true)}/>}</main><footer className="shell"><strong>Beyond Sentiment</strong><div>Soulaymane Boulaich · Ilham Fares · Tasnim Touil<br/>Supervised by Pr. Anass Belcaid · ENSA Tétouan</div></footer></div></>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
