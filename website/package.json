@@ -1,0 +1,10 @@
+{
+  "name": "beyond-sentiment",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --minify --legal-comments=eof --outdir=assets",
+    "dev": "npm run build -- --watch"
+  },
+  "dependencies": {"react": "^19.0.0", "react-dom": "^19.0.0"},
+  "devDependencies": {"esbuild": "^0.25.0"}
+}
