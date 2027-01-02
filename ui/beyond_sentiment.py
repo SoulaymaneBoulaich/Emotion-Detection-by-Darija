@@ -124,7 +124,6 @@ PAGE = r"""<!DOCTYPE html>
 <button class="navbtn" data-view="analyze"><span>✳</span>Analyze text</button>
 <button class="navbtn" data-view="batch"><span>▤</span>Batch analysis</button>
 <button class="navbtn" data-view="dashboard"><span>▥</span>Insights</button>
-<div class="asidebottom"><b>Moroccan Darija</b>Arabic script and Arabizi input<br>Research prototype · v1.0</div>
 </aside><main><div class="top"><span class="topname" id="breadcrumb">Workspace / Overview</span><span class="status"><span class="dot"></span> Darija emotion analyzer</span></div>
 <div class="wrap">
 <section class="view" id="home">
@@ -141,7 +140,7 @@ PAGE = r"""<!DOCTYPE html>
 <div class="grid two"><div class="panel"><h2>Customer message</h2><p class="muted">Paste a review, comment or support message.</p><label class="field" for="message">Text to analyze</label><textarea id="message" maxlength="3000" dir="auto" placeholder="كتب شي تعليق بالدارجة..."></textarea><div class="under"><span>Arabic or Arabizi</span><span id="charcount">0 / 3000</span></div><div class="actions"><button class="btn" id="analyzeBtn">Analyze emotions →</button><button class="btn secondary" id="clearBtn">Clear</button></div><div class="error" id="singleError" role="alert"></div><label class="field">Try a sample message</label><div class="examples">
 <button class="example" data-example="فرحانة بزاف اليوم حيث نجحت">فرحانة بزاف اليوم حيث نجحت</button><button class="example" data-example="أنا خايفة وحزينة">أنا خايفة وحزينة</button><button class="example" data-example="ana ma3jbnich had service">ana ma3jbnich had service</button>
 </div></div><div class="panel"><h2>Emotional profile</h2><p class="muted">The analysis can identify several emotions in one text.</p><div id="singleResult" aria-live="polite"><div class="empty"><span class="symbol">✳</span><strong>Ready when you are</strong>Submit a message to see its emotional profile.</div></div></div></div>
-<div class="notice">Avoid entering confidential or personally identifiable information. The demo does not intentionally store messages on the server; input is processed for analysis.</div>
+<div class="notice">Please use anonymized customer feedback.</div>
 </section>
 <section class="view" id="batch" hidden>
 <div class="heading"><div><h1>Batch analysis</h1><p>Analyze your customer feedback at scale.</p></div><button class="btn secondary small" id="templateBtn">↓ CSV template</button></div>
@@ -155,7 +154,6 @@ PAGE = r"""<!DOCTYPE html>
 <div class="grid dash-grid"><div class="panel"><h2>Emotion distribution</h2><p class="muted">Number of comments containing each emotion</p><div id="bars"></div><p class="smalltext">One comment may contribute to multiple emotion counts.</p></div><div class="panel"><h2>Feedback signals</h2><p class="muted">Browse comments for human review.</p><div id="signals"></div><p class="smalltext">Emotion labels are not satisfaction ratings; review the original text before making decisions.</p></div></div>
 <div class="panel" style="margin-top:18px"><h2>Analyzed feedback</h2><div class="tabletoolbar"><div><label class="field" for="search">Search feedback</label><input type="search" id="search" placeholder="Search comments…"></div><div><label class="field" for="filter">Filter emotion</label><select id="filter"><option value="all">All feedback</option><option value="multi">Multiple emotions</option><option value="none">No emotion detected</option><option value="anger">Anger</option><option value="disgust">Disgust</option><option value="fear">Fear</option><option value="joy">Joy</option><option value="sadness">Sadness</option><option value="surprise">Surprise</option></select></div><button class="btn secondary" id="exportBtn">↓ Export CSV</button></div><div class="tablewrap"><table><thead><tr><th>Row</th><th>Customer feedback</th><th>Detected emotions</th></tr></thead><tbody id="tablebody"></tbody></table></div><p class="smalltext" id="tableCount"></p></div></div>
 </section>
-<footer>Beyond Sentiment · Moroccan Darija emotion intelligence · <a href="https://github.com/SoulaymaneBoulaich/Emotion-Detection-by-Darija" target="_blank" rel="noopener noreferrer">Project source</a></footer></div></main></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), names={anger:"Anger",disgust:"Disgust",fear:"Fear",joy:"Joy",sadness:"Sadness",surprise:"Surprise"}, arabic={anger:"الغضب",disgust:"الاشمئزاز",fear:"الخوف",joy:"الفرح",sadness:"الحزن",surprise:"المفاجأة"}, colors={anger:"#e87871",disgust:"#80a957",fear:"#9c82cc",joy:"#e5b64d",sadness:"#6e9ed9",surprise:"#e49b66"}, labels=Object.keys(names);
